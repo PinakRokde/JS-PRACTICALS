@@ -1,0 +1,37 @@
+[
+  {
+    "id": 1,
+    "name": "Pinak Rokde",
+    "age": 20,
+    "course": "CSE",
+    "grade": "A"
+  },
+  {
+    "id": 2,
+    "name": "Swayam Sambhe",
+    "age": 21,
+    "course": "BBA",
+    "grade": "B+"
+  },
+  {
+    "id": 3,
+    "name": "Chinmay Bele",
+    "age": 22,
+    "course": "MS",
+    "grade": "A+"
+  },
+  {
+    "id": 4,
+    "name": "Rinku Chodhary",
+    "age": 25,
+    "course": "MBA",
+    "grade": "A"
+  },
+  {
+    "id": 5,
+    "name": "Sophia Simon",
+    "age": 20,
+    "course": "BSc IT",
+    "grade": "B"
+  }
+]

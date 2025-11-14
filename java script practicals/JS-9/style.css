@@ -1,0 +1,122 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+body {
+  font-family: 'Poppins', sans-serif;
+  transition: all 0.5s ease-in-out;
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #f5f7fa, #c3cfe2);
+  color: #222;
+}
+
+/* Main card */
+.wrapper {
+  text-align: center;
+  background: rgba(255, 255, 255, 0.8);
+  padding: 50px 60px;
+  border-radius: 20px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+  transition: all 0.5s ease-in-out;
+}
+
+h1 {
+  margin-bottom: 10px;
+  font-size: 28px;
+  color: #222;
+}
+
+p {
+  font-size: 15px;
+  color: #444;
+}
+
+.theme-toggle {
+  margin: 40px 0;
+  position: relative;
+}
+
+/* Stylish toggle switch */
+.switch {
+  width: 100px;
+  height: 50px;
+  background: linear-gradient(145deg, #fff, #ddd);
+  border-radius: 50px;
+  position: relative;
+  display: inline-block;
+  cursor: pointer;
+  box-shadow: inset 4px 4px 8px #ccc, inset -4px -4px 8px #fff;
+  transition: 0.4s;
+}
+
+.switch .ball {
+  width: 42px;
+  height: 42px;
+  background: #604ffd;
+  border-radius: 50%;
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  transition: all 0.4s ease;
+  box-shadow: 0 0 20px rgba(255, 204, 0, 0.6);
+}
+
+/* Sun & Moon icons */
+.sun, .moon {
+  position: absolute;
+  font-size: 22px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.sun { left: 10px; }
+.moon { right: 10px; }
+
+input[type="checkbox"] {
+  display: none;
+}
+
+/* Ball slide animation based on checkbox */
+input[type="checkbox"]:checked + .switch .ball {
+  left: 52px;
+  background: #b6c2ff;
+  box-shadow: 0 0 20px rgba(182, 194, 255, 0.7);
+}
+
+/* Dark mode theme */
+body.dark {
+  background: linear-gradient(135deg, #1a1a2e, #16213e);
+  color: #f1f1f1;
+}
+
+body.dark .wrapper {
+  background: rgba(30, 30, 46, 0.9);
+  box-shadow: 0 8px 30px rgba(255, 255, 255, 0.1);
+}
+
+body.dark h1 {
+  color: #f1f1f1;
+}
+
+body.dark p {
+  color: #ccc;
+}
+
+body.dark .switch {
+  background: linear-gradient(145deg, #2b2b3d, #1f1f2e);
+  box-shadow: inset 4px 4px 10px #111, inset -4px -4px 10px #333;
+}
+
+/* Quote section */
+.content p {
+  font-size: 18px;
+  margin-bottom: 10px;
+  font-style: italic;
+}
+
+.content h3 {
+  color: #888;
+  font-weight: 400;
+}

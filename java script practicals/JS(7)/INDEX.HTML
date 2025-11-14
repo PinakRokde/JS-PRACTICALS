@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>To-Do List App</title>
+  <style>
+    /* ---------- Global Styles ---------- */
+    body {
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #f9d423, #ff4e50);
+      margin: 0;
+      padding: 60px 0;
+      color: #333;
+    }
+
+    /* ---------- Main Card ---------- */
+    #todo-app {
+      background: #fff5e1;
+      max-width: 600px;
+      margin: 0 auto;
+      border-radius: 25px;
+      padding: 40px 35px 30px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    #todo-app h1 {
+      text-align: center;
+      margin-bottom: 30px;
+      font-size: 30px;
+      letter-spacing: 1px;
+      color: #333;
+    }
+
+    /* ---------- Input & Button ---------- */
+    #new-task-input {
+      width: 70%;
+      padding: 12px;
+      border: 2px solid #ff7b00;
+      border-radius: 8px;
+      outline: none;
+      font-size: 16px;
+      color: #333;
+      background: #fff;
+    }
+
+    #add-task-btn {
+      padding: 12px 18px;
+      background: #ff7b00;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* ---------- Task List ---------- */
+    #task-list {
+      list-style: none;
+      padding: 0;
+      margin-top: 30px;
+    }
+
+    #task-list li {
+      background: #fff;
+      border-left: 6px solid #ff7b00;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px;
+      margin-bottom: 12px;
+      font-size: 17px;
+      color: #333;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    }
+
+    #task-list li input[type="text"] {
+      flex: 1;
+      margin-right: 10px;
+      padding: 7px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 15px;
+      outline: none;
+      color: #333;
+      background: #f9f9f9;
+    }
+
+    /* ---------- Buttons ---------- */
+    .edit-btn,
+    .remove-btn {
+      margin-left: 8px;
+      border: none;
+      border-radius: 6px;
+      padding: 6px 14px;
+      cursor: pointer;
+      font-size: 14px;
+      color: white;
+      font-weight: 600;
+    }
+
+    .edit-btn {
+      background: #3498db;
+    }
+
+    .remove-btn {
+      background: #e74c3c;
+    }
+  </style>
+</head>
+<body>
+  <div id="todo-app">
+    <h1>📝 My To-Do List</h1>
+    <input type="text" id="new-task-input" placeholder="Add a new task...">
+    <button id="add-task-btn">Add</button>
+    <ul id="task-list"></ul>
+  </div>
+
+  <script>
+    const input = document.getElementById('new-task-input');
+    const addBtn = document.getElementById('add-task-btn');
+    const list = document.getElementById('task-list');
+
+    addBtn.addEventListener('click', () => {
+      const taskText = input.value.trim();
+      if (taskText) {
+        addTask(taskText);
+        input.value = '';
+        input.focus();
+      }
+    });
+
+    input.addEventListener('keypress', function(e) {
+      if (e.key === "Enter") addBtn.click();
+    });
+
+    function addTask(text) {
+      const li = document.createElement('li');
+      li.textContent = text;
+
+      const editBtn = document.createElement('button');
+      editBtn.textContent = 'Edit';
+      editBtn.className = 'edit-btn';
+      editBtn.addEventListener('click', function () {
+        editTask(li);
+      });
+
+      const removeBtn = document.createElement('button');
+      removeBtn.textContent = 'Delete';
+      removeBtn.className = 'remove-btn';
+      removeBtn.addEventListener('click', function () {
+        li.remove();
+      });
+
+      li.appendChild(editBtn);
+      li.appendChild(removeBtn);
+      list.appendChild(li);
+    }
+
+    function editTask(item) {
+      const currentText = item.childNodes[0].nodeValue;
+      const editInput = document.createElement('input');
+      editInput.type = 'text';
+      editInput.value = currentText.trim();
+      editInput.style.flex = "1";
+
+      item.insertBefore(editInput, item.firstChild);
+      item.removeChild(item.childNodes[1]); // remove text node
+
+      const editBtn = item.querySelector('.edit-btn');
+      editBtn.textContent = 'Save';
+      editBtn.onclick = function () {
+        const newValue = editInput.value.trim() || currentText.trim();
+        item.insertBefore(document.createTextNode(newValue), item.firstChild);
+        item.removeChild(editInput);
+        editBtn.textContent = 'Edit';
+        editBtn.onclick = function () {
+          editTask(item);
+        };
+      };
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gym Admission Form</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="container">
+    <h2>Practical - 8 : Gym Admission Registration Form</h2>
+    
+
+    <form id="gymForm" onsubmit="return validateForm()">
+      <table>
+        <tr>
+          <th>Name</th>
+          <td><input type="text" id="name" placeholder="Enter your name"></td>
+        </tr>
+<tr>
+          <th>Contact Number</th>
+          <td><input type="text" id="contact" placeholder="Enter your contact number" maxlength="10"></td>
+        </tr>
+
+        <tr>
+          <th>Sex</th>
+          <td>
+            <input type="radio" name="gender" value="Male"> Male
+            <input type="radio" name="gender" value="Female"> Female
+          </td>
+        </tr>
+
+        <tr>
+          <th>Eye Color</th>
+          <td>
+            <select id="eyeColor">
+              <option value="">Select</option>
+              <option value="Brown">Brown</option>
+              <option value="Black">Black</option>
+              <option value="Green">Green</option>
+              <option value="Gray">Gray</option>
+              <option value="Blue">Blue</option>
+            </select>
+          </td>
+        </tr>
+
+        <tr>
+          <th>Check all that apply</th>
+          <td>
+            <input type="checkbox" id="height"> Over 6 feet tall<br>
+            <input type="checkbox" id="weight"> Over 200 pounds
+          </td>
+        </tr>
+
+        <tr>
+          <th>Describe your athletic ability</th>
+          <td>
+            <textarea id="ability" rows="4" cols="25" placeholder="Describe here..."></textarea>
+          </td>
+        </tr>
+
+         <tr>
+          <th>Address</th>
+          <td>
+            <textarea id="address" rows="3" cols="25" placeholder="Enter your address"></textarea>
+          </td>
+        </tr>
+
+        <tr>
+          <th>Payment Mode</th>
+          <td>
+            <input type="radio" name="payment" value="Online"> Online
+            <input type="radio" name="payment" value="Offline"> Offline
+          </td>
+        </tr>
+
+        <tr>
+          <td colspan="2" class="center">
+            <button type="submit">Enter my information</button>
+          </td>
+        </tr>
+      </table>
+    </form>
+  </div>
+</body>
+</html>

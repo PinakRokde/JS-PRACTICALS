@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modern Class Scheduler </title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>Practical - 11: Class Scheduler</h1>
+      
+    </header>
+
+    <section class="timer-section">
+      <h2>Next class starts in</h2>
+      <div id="timer" class="timer">--</div>
+    </section>
+
+    <section class="table-section">
+      <table id="scheduleTable">
+        <thead>
+          <tr>
+            <th>Time Slot</th>
+            <th>Subject</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr id="class1">
+            <td>09:05 - 09:55</td>
+            <td>Compiler Construction</td>
+            <td class="status">Waiting...</td>
+          </tr>
+          <tr id="class2">
+            <td>10:00 - 10:50</td>
+            <td>Flexi</td>
+            <td class="status">Waiting...</td>
+          </tr>
+          <tr id="class3">
+            <td>10:55 - 11:45</td>
+            <td>Computer Networks</td>
+            <td class="status">Waiting...</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

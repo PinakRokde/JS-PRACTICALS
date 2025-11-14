@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Website</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Sweet Shopping</h1>
+    </header>
+    <main>
+        <section class="products">
+            <h2>Products</h2>
+            <div class="product-grid">
+                <div class="product-card">
+                    <h3>Water</h3>
+                    <p>Price: ₹30.00</p>
+                    <input type="number" id="water-qty" min="0" max="10" value="0">
+                    <button onclick="addToCart('water', 30.00)">Add to Cart</button>
+                </div>
+
+                <div class="product-card">
+                    <h3>Cake(1kg)</h3>
+                    <p>Price: ₹800.20</p>
+                    <input type="number" id="cake-qty" min="0" max="10" value="0">
+                    <button onclick="addToCart('cake', 800.20)">Add to Cart</button>
+                </div>
+
+                <div class="product-card">
+                    <h3>Milkshake</h3>
+                    <p>Price: ₹110.00</p>
+                    <input type="number" id="milkshake-qty" min="0" max="10" value="0">
+                    <button onclick="addToCart('milkshake', 110.00)">Add to Cart</button>
+                </div>
+
+                <div class="product-card">
+                    <h3>Waffle</h3>
+                    <p>Price: ₹239.50</p>
+                    <input type="number" id="waffle-qty" min="0" max="10" value="0">
+                    <button onclick="addToCart('waffle', 239.50)">Add to Cart</button>
+                </div>
+
+
+                <div class="product-card">
+                    <h3>Brownie</h3>
+                    <p>Price: ₹200.00</p>
+                    <input type="number" id="brownie-qty" min="0" max="10" value="0">
+                    <button onclick="addToCart('brownie', 200.00)">Add to Cart</button>
+                </div>
+
+                <div class="product-card">
+                    <h3>Chocolates (500 grams)</h3>
+                    <p>Price: ₹440.00</p>
+                    <input type="number" id="chocolates-qty" min="0" max="10" value="0">
+                    <button onclick="addToCart('chocolates', 440.00)">Add to Cart</button>
+                </div>
+
+                <div class="product-card">
+                    <h3>Tiramisù</h3>
+                    <p>Price: ₹379.00</p>
+                    <input type="number" id="tiramisu-qty" min="0" max="10" value="0">
+                    <button onclick="addToCart('tiramisu', 379.00)">Add to Cart</button>
+                </div>
+
+                <div class="product-card">
+                    <h3>Crème Brûlée</h3>
+                    <p>Price: ₹555.00</p>
+                    <input type="number" id="creme-brulee-qty" min="0" max="10" value="0">
+                    <button onclick="addToCart('creme-brulee', 555.00)">Add to Cart</button>
+                </div>
+             
+                <div class="product-card">
+                    <h3>Chocolate Fudge Cake (1kg)</h3>
+                    <p>Price: ₹1200.00</p>
+                    <input type="number" id="choc-fudge-cake-qty" min="0" max="10" value="0">
+                    <button onclick="addToCart('choc-fudge-cake', 1200.00)">Add to Cart</button>
+                </div>
+
+                <div class="product-card">
+                    <h3>Red Velvet Cake (1kg)</h3>
+                    <p>Price: ₹1500.00</p>
+                    <input type="number" id="red-velvet-cake-qty" min="0" max="10" value="0">
+                    <button onclick="addToCart('red-velvet-cake', 1500.00)">Add to Cart</button>
+                </div>
+
+                <div class="product-card">
+                    <h3>Black Forest Cake (1kg)</h3>
+                    <p>Price: ₹1300.00</p>
+                    <input type="number" id="black-forest-cake-qty" min="0" max="10" value="0">
+                    <button onclick="addToCart('black-forest-cake', 1300.00)">Add to Cart</button>
+                </div>
+
+                <div class="product-card">
+                    <h3>Vanilla Sponge Cake (1kg)</h3>
+                    <p>Price: ₹1100.00</p>
+                    <input type="number" id="vanilla-sponge-cake-qty" min="0" max="10" value="0">
+                    <button onclick="addToCart('vanilla-sponge-cake', 1100.00)">Add to Cart</button>
+                </div>
+
+        </section>
+        
+        <section class="cart">
+            <h2>Your Cart</h2>
+            <div id="cart-items">
+                <p>Your cart is empty</p>
+            </div>
+            
+            <div class="bill-summary">
+                <div class="bill-line">
+                    <span>Subtotal: ₹<span id="subtotal">0.00</span></span>
+                </div>
+                <div class="bill-line">
+                    <span>Tax (6% GST): ₹<span id="tax">0.00</span></span>
+                </div>
+                <div class="bill-line total">
+                    <span>Total: ₹<span id="total">0.00</span></span>
+                </div>
+                <button onclick="clearCart()" class="clear-btn">Clear Cart</button>
+                <button onclick="checkout()" class="checkout-btn">Checkout</button>
+
+            </div>
+            <div class="promo-code">
+    <input type="text" id="promo-code-input" placeholder="Enter promo code">
+    <button onclick="applyPromoCode()">Apply</button>
+    <p id="promo-message" style="color: green; margin-top: 0.5rem;"></p>
+</div>
+        </section>
+    </main>
+
+    <script src="index.js"></script>
+</body>
+</html>

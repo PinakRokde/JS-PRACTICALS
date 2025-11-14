@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up Form</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <div class="container">
+    <h2>Practical - 7 </h2>
+
+    <form id="signupForm" onsubmit="return validateForm()">
+      <p class="mandatory">*Mandatory to fill</p>
+
+      <label>Firstname:</label>
+      <input type="text" id="fname" placeholder="Enter first name"> <span>*</span><br>
+
+      <label>Lastname:</label>
+      <input type="text" id="lname" placeholder="Enter last name"><br>
+
+      <label>Birthday:</label>
+      <select id="day">
+        <option value="">Day</option>
+      </select>
+      <select id="month">
+        <option value="">Month</option>
+      </select>
+      <select id="year">
+        <option value="">Year</option>
+      </select><br>
+
+      <label>Username:</label>
+      <input type="text" id="username"> <span>*</span><br>
+
+      <label>E-mail:</label>
+      <input type="email" id="email"><br>
+
+      <label>Website:</label>
+      <input type="url" id="website" placeholder="https://example.com"><br>
+
+      <label>Password:</label>
+      <input type="password" id="password"> <span>*</span><br>
+
+      <label>Re-password:</label>
+      <input type="password" id="repassword"> <span>*</span><br>
+
+      <div class="checkbox">
+        <input type="checkbox" id="terms"> 
+        <label for="terms">I agree to the terms & conditions.</label>
+      </div>
+
+      <button type="submit">Sign up</button>
+    </form>
+  </div>
+
+</body>
+</html>
